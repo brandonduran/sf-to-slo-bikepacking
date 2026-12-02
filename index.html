@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SF to SLO by Bike</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  /* Layout: a coastline-style vertical itinerary, one stop per day, map below each heading */
+  :root {
+    --bg: #f3f6f5;
+    --surface: #ffffff;
+    --fg: #17252b;
+    --muted: #55686f;
+    --line: #cfdad8;
+    --accent: #e0581f;   /* Strava-adjacent orange, used sparingly */
+    --sea: #1f6f78;
+    --display: "Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+    --body: "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0f1a1d; --surface: #162428; --fg: #e6eeee; --muted: #9ab0b3;
+      --line: #2a3d42; --accent: #ff7a3d; --sea: #5fb7bf; color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.55 var(--body);
+  }
+  .wrap {
+    max-width: 760px; margin: 0 auto;
+    padding-block: 3rem 4rem;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  header { display: grid; gap: .6rem; margin-bottom: 2.5rem; }
+  .eyebrow {
+    font: 500 .78rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase;
+    color: var(--sea);
+  }
+  h1 {
+    font: 800 clamp(2.4rem, 7vw, 3.8rem)/1 var(--display);
+    margin: 0; letter-spacing: -.02em; text-wrap: balance;
+  }
+  h1 .arrow { color: var(--accent); }
+  .lede { margin: .4rem 0 0; color: var(--muted); max-width: 60ch; }
+
+  .stops {
+    display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .5rem;
+    margin-top: 1rem; font: 500 .85rem/1.3 var(--mono); color: var(--muted);
+  }
+  .stops span:not(.sep) { color: var(--fg); }
+  .sep { color: var(--accent); }
+
+  ol.days { list-style: none; margin: 0; padding: 0; display: grid; gap: 3rem; }
+  .day { display: grid; gap: 1rem; }
+  .day-head {
+    display: grid; grid-template-columns: auto 1fr; gap: .2rem 1rem; align-items: baseline;
+    border-top: 2px solid var(--fg); padding-top: .9rem;
+  }
+  .day-num {
+    grid-row: span 2; font: 800 2.6rem/1 var(--display); color: var(--accent);
+    font-variant-numeric: tabular-nums;
+  }
+  .day-date { font: 500 .8rem/1.2 var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .day h2 { font: 500 1.6rem/1.15 var(--display); margin: 0; text-wrap: balance; min-width: 0; }
+  .embed { width: 100%; max-width: 100%; overflow: hidden; }
+  .embed iframe { max-width: 100%; }
+  .meta { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; font-size: .95rem; color: var(--muted); }
+  .meta a { color: var(--sea); font-weight: 600; }
+  .meta a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="eyebrow">Bikepacking · 4 days · Dec 12–15, 2026</div>
+    <h1>SF <span class="arrow">→</span> SLO by Bike</h1>
+    <p class="lede">Four days down the coast from San Francisco to San Luis Obispo, through Santa Cruz and Big Sur. Each day's route is below. Tap a map to zoom, or open it on Strava for the full details.</p>
+    <div class="stops" aria-label="Route stops">
+      <span>San Francisco</span><span class="sep">›</span>
+      <span>New Brighton</span><span class="sep">›</span>
+      <span>Pfeiffer Big Sur</span><span class="sep">›</span>
+      <span>San Simeon</span><span class="sep">›</span>
+      <span>San Luis Obispo</span>
+    </div>
+  </header>
+
+  <ol class="days">
+    <li class="day">
+      <div class="day-head">
+        <div class="day-num">1</div>
+        <div class="day-date">Saturday, Dec 12</div>
+        <h2>San Francisco to New Brighton</h2>
+      </div>
+      <div class="embed">
+        <div class="strava-embed-placeholder" data-embed-type="route" data-embed-id="3538220859471503730" data-style="standard" data-slippy="true"></div>
+      </div>
+      <div class="meta"><span>Overnight: New Brighton</span><a href="https://www.strava.com/routes/3538220859471503730" target="_blank" rel="noopener">Open on Strava</a></div>
+    </li>
+
+    <li class="day">
+      <div class="day-head">
+        <div class="day-num">2</div>
+        <div class="day-date">Sunday, Dec 13</div>
+        <h2>New Brighton to Pfeiffer Big Sur</h2>
+      </div>
+      <div class="embed">
+        <div class="strava-embed-placeholder" data-embed-type="route" data-embed-id="3538367149567838002" data-style="standard" data-slippy="true"></div>
+      </div>
+      <div class="meta"><span>Overnight: Pfeiffer Big Sur</span><a href="https://www.strava.com/routes/3538367149567838002" target="_blank" rel="noopener">Open on Strava</a></div>
+    </li>
+
+    <li class="day">
+      <div class="day-head">
+        <div class="day-num">3</div>
+        <div class="day-date">Monday, Dec 14</div>
+        <h2>Pfeiffer Big Sur to San Simeon</h2>
+      </div>
+      <div class="embed">
+        <div class="strava-embed-placeholder" data-embed-type="route" data-embed-id="3538381919151229746" data-style="standard" data-slippy="true"></div>
+      </div>
+      <div class="meta"><span>Overnight: San Simeon</span><a href="https://www.strava.com/routes/3538381919151229746" target="_blank" rel="noopener">Open on Strava</a></div>
+    </li>
+
+    <li class="day">
+      <div class="day-head">
+        <div class="day-num">4</div>
+        <div class="day-date">Tuesday, Dec 15</div>
+        <h2>San Simeon to San Luis Obispo</h2>
+      </div>
+      <div class="embed">
+        <div class="strava-embed-placeholder" data-embed-type="route" data-embed-id="3560881410716400360" data-style="standard" data-slippy="true"></div>
+      </div>
+      <div class="meta"><span>Finish: San Luis Obispo</span><a href="https://www.strava.com/routes/3560881410716400360" target="_blank" rel="noopener">Open on Strava</a></div>
+    </li>
+  </ol>
+
+  <footer>If a map doesn't load, use the "Open on Strava" link under it.</footer>
+</main>
+<script src="https://strava-embeds.com/embed.js"></script>
+</body>
+</html>
